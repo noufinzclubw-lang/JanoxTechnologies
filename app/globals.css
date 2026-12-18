@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #080b10;
+  --color-graphite: #11161d;
+  --color-accent: #4c8dff;
+  --color-silver: #c7ced8;
+  --color-paper: #f5f7fa;
+  --color-muted: #9ba5b2;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--color-ink); color: var(--color-paper); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-accent); color: #fff; }
+
+.container-x { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .container-x { padding-inline: 2.5rem; } }
+
+.eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-accent); font-weight: 500; }
+.eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+
+.h-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 3rem; padding-inline: 1.5rem; border-radius: 999px; font-size: .9rem; font-weight: 500; transition: background .3s, color .3s, border-color .3s, transform .3s; white-space: nowrap; }
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: #fff; color: var(--color-ink); }
+.btn-ghost { border: 1px solid rgb(199 206 216 / .3); color: var(--color-paper); }
+.btn-ghost:hover { border-color: var(--color-paper); background: rgb(255 255 255 / .06); }
+.btn-dark { background: var(--color-ink); color: #fff; }
+.btn-dark:hover { background: var(--color-accent); }
+.btn svg { transition: transform .3s; }
+.btn:hover svg { transform: translateX(3px); }
+
+.link-u { position: relative; }
+.link-u::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.link-u:hover::after, .link-u[data-active="true"]::after { transform: scaleX(1); transform-origin: left; }
+
+.grain { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at top, rgb(76 141 255 / .08), transparent 60%); }
+
+/* Accordion */
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+.acc-body[data-open="true"] { grid-template-rows: 1fr; }
+.acc-body > div { overflow: hidden; }
+
+/* Floating-label fields */
+.field { position: relative; }
+.field input, .field textarea, .field select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(199 206 216 / .25); padding: 1.4rem 0 .6rem; color: var(--color-paper); outline: none; transition: border-color .3s; font-size: 1rem; border-radius: 0; }
+.field select { appearance: none; cursor: pointer; }
+.field select option { background: var(--color-graphite); }
+.field textarea { resize: vertical; min-height: 7rem; }
+.field label { position: absolute; left: 0; top: 1.4rem; color: var(--color-muted); pointer-events: none; transition: all .25s; font-size: 1rem; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--color-accent); }
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label,
+.field select:focus + label, .field select:valid + label { top: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.field[data-error="true"] input, .field[data-error="true"] select, .field[data-error="true"] textarea { border-color: #ff6b6b; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* 3D shield cursor */
+.shield-pos { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; perspective: 420px; color: var(--color-accent); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.shield-3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+.shield-float { animation: shield-float 3.2s ease-in-out infinite; }
+.shield-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px rgb(76 141 255 / .55)); }
+.shield-shackle { transition: transform .35s cubic-bezier(.2,.7,.2,1); transform: translateY(-2.5px); }
+.shield[data-lock="true"] .shield-pos { transform: translate(18px, 18px) scale(1.25); }
+.shield[data-lock="true"] .shield-shackle { transform: translateY(0); }
+@keyframes shield-float { 0%,100% { translate: 0 -2px; } 50% { translate: 0 2px; } }
